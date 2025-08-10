@@ -1,0 +1,16 @@
+<div class="card h-100 news-card" data-article-id="{{ art.url }}">
+  {% if art.image %}
+    <img src="{{ art.image }}" class="card-img-top" alt="">
+  {% endif %}
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ art.title }}</h5>
+    <p class="card-text">{{ art.description }}</p>
+    <p class="mt-auto"><small class="text-muted">{{ art.source.name if art.source is mapping else art.source }} • {{ art.publishedAt or art.published_at }}</small></p>
+  </div>
+  <div class="card-footer">
+    <a href="{{ art.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Read</a>
+    <button class="btn btn-sm btn-outline-danger like-btn float-end" data-article='{{ art|tojson }}'>
+      <span class="like-text">❤</span> <span class="like-count">Like</span>
+    </button>
+  </div>
+</div>

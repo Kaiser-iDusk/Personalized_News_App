@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home - NewsApp{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <form id="searchForm" method="get" action="{{ url_for('index') }}" class="d-flex">
+      <input name="q" class="form-control me-2" placeholder="Search news..." value="{{ request.args.get('q','') }}">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="row" id="articles">
+  {% for art in articles %}
+    <div class="col-md-4 mb-3">
+      {% include '_news_card.html' %}
+    </div>
+  {% else %}
+    <p>No articles found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

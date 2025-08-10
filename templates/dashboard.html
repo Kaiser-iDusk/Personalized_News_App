@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Welcome back{{ ', ' + user.email if user else '' }}</h4>
+<p>Your interests: <strong>{{ user.tags or '(none)' }}</strong> • Location: {{ user.location or 'any' }}</p>
+<div class="row" id="articles">
+  {% for art in articles %}
+    <div class="col-md-4 mb-3">
+      {% include '_news_card.html' %}
+    </div>
+  {% else %}
+    <p>No personalized articles found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

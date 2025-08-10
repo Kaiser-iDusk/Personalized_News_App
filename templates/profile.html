@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Profile</h3>
+
+<!-- Display Top Interests -->
+{% if top_interests %}
+<div class="mb-4">
+  <h5>Your Top Interests</h5>
+  <ul class="list-inline">
+    {% for interest in top_interests %}
+    <li class="list-inline-item badge bg-secondary text-light p-2">
+      {{ interest }}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post">
+  <div class="mb-3">
+    <label>Interests (tags)</label>
+    <input name="tags" class="form-control" value="{{ user.tags }}">
+  </div>
+
+  <!-- Country Dropdown -->
+  <div class="mb-3">
+    <label>Location (Country)</label>
+    <select name="location" class="form-control" required>
+      <option value="">Select Country</option>
+      <option value="au" {% if user.location == "au" %}selected{% endif %}>Australia</option>
+      <option value="br" {% if user.location == "br" %}selected{% endif %}>Brazil</option>
+      <option value="ca" {% if user.location == "ca" %}selected{% endif %}>Canada</option>
+      <option value="cn" {% if user.location == "cn" %}selected{% endif %}>China</option>
+      <option value="eg" {% if user.location == "eg" %}selected{% endif %}>Egypt</option>
+      <option value="fr" {% if user.location == "fr" %}selected{% endif %}>France</option>
+      <option value="de" {% if user.location == "de" %}selected{% endif %}>Germany</option>
+      <option value="gr" {% if user.location == "gr" %}selected{% endif %}>Greece</option>
+      <option value="hk" {% if user.location == "hk" %}selected{% endif %}>Hong Kong</option>
+      <option value="in" {% if user.location == "in" %}selected{% endif %}>India</option>
+      <option value="ie" {% if user.location == "ie" %}selected{% endif %}>Ireland</option>
+      <option value="it" {% if user.location == "it" %}selected{% endif %}>Italy</option>
+      <option value="jp" {% if user.location == "jp" %}selected{% endif %}>Japan</option>
+      <option value="nl" {% if user.location == "nl" %}selected{% endif %}>Netherlands</option>
+      <option value="no" {% if user.location == "no" %}selected{% endif %}>Norway</option>
+      <option value="pk" {% if user.location == "pk" %}selected{% endif %}>Pakistan</option>
+      <option value="pe" {% if user.location == "pe" %}selected{% endif %}>Peru</option>
+      <option value="ph" {% if user.location == "ph" %}selected{% endif %}>Philippines</option>
+      <option value="pt" {% if user.location == "pt" %}selected{% endif %}>Portugal</option>
+      <option value="ro" {% if user.location == "ro" %}selected{% endif %}>Romania</option>
+      <option value="ru" {% if user.location == "ru" %}selected{% endif %}>Russian Federation</option>
+      <option value="sg" {% if user.location == "sg" %}selected{% endif %}>Singapore</option>
+      <option value="es" {% if user.location == "es" %}selected{% endif %}>Spain</option>
+      <option value="se" {% if user.location == "se" %}selected{% endif %}>Sweden</option>
+      <option value="ch" {% if user.location == "ch" %}selected{% endif %}>Switzerland</option>
+      <option value="tw" {% if user.location == "tw" %}selected{% endif %}>Taiwan</option>
+      <option value="ua" {% if user.location == "ua" %}selected{% endif %}>Ukraine</option>
+      <option value="gb" {% if user.location == "gb" %}selected{% endif %}>United Kingdom</option>
+      <option value="us" {% if user.location == "us" %}selected{% endif %}>United States</option>
+    </select>
+  </div>
+
+  <!-- Language Dropdown -->
+  <div class="mb-3">
+    <label>Language</label>
+    <select name="language" class="form-control" required>
+      <option value="">Select Language</option>
+      <option value="ar" {% if user.language == "ar" %}selected{% endif %}>Arabic</option>
+      <option value="zh" {% if user.language == "zh" %}selected{% endif %}>Chinese</option>
+      <option value="nl" {% if user.language == "nl" %}selected{% endif %}>Dutch</option>
+      <option value="en" {% if user.language == "en" %}selected{% endif %}>English</option>
+      <option value="fr" {% if user.language == "fr" %}selected{% endif %}>French</option>
+      <option value="de" {% if user.language == "de" %}selected{% endif %}>German</option>
+      <option value="el" {% if user.language == "el" %}selected{% endif %}>Greek</option>
+      <option value="hi" {% if user.language == "hi" %}selected{% endif %}>Hindi</option>
+      <option value="it" {% if user.language == "it" %}selected{% endif %}>Italian</option>
+      <option value="ja" {% if user.language == "ja" %}selected{% endif %}>Japanese</option>
+      <option value="ml" {% if user.language == "ml" %}selected{% endif %}>Malayalam</option>
+      <option value="mr" {% if user.language == "mr" %}selected{% endif %}>Marathi</option>
+      <option value="no" {% if user.language == "no" %}selected{% endif %}>Norwegian</option>
+      <option value="pt" {% if user.language == "pt" %}selected{% endif %}>Portuguese</option>
+      <option value="ro" {% if user.language == "ro" %}selected{% endif %}>Romanian</option>
+      <option value="ru" {% if user.language == "ru" %}selected{% endif %}>Russian</option>
+      <option value="es" {% if user.language == "es" %}selected{% endif %}>Spanish</option>
+      <option value="sv" {% if user.language == "sv" %}selected{% endif %}>Swedish</option>
+      <option value="ta" {% if user.language == "ta" %}selected{% endif %}>Tamil</option>
+      <option value="te" {% if user.language == "te" %}selected{% endif %}>Telugu</option>
+      <option value="uk" {% if user.language == "uk" %}selected{% endif %}>Ukrainian</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}
